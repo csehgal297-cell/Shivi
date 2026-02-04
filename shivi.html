@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Special Question 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #7b2ff7, #f107a3);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  color: white;
+}
+
+.card {
+  background: rgba(0,0,0,0.35);
+  padding: 45px;
+  border-radius: 25px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  max-width: 520px;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(30px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+h1 { margin-bottom: 5px; font-size: 32px; }
+h2 { margin-top: 0; font-weight: normal; }
+
+button {
+  padding: 14px 28px;
+  margin: 12px;
+  font-size: 18px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.yes {
+  background: #ffd600;
+  color: black;
+}
+
+.no {
+  background: #ff1744;
+  color: white;
+  position: relative;
+}
+
+button:hover {
+  transform: scale(1.12);
+}
+
+#result {
+  margin-top: 25px;
+  font-size: 26px;
+  display: none;
+  animation: pop 0.6s ease forwards;
+}
+
+@keyframes pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* floating hearts */
+.heart {
+  position: absolute;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/07/audio_5b4d7a6d6c.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Hey Jay 💙</h1>
+  <h2>Message from Shivi 💌</h2>
+  <p>You make my days brighter and my smile bigger…</p>
+  <h2>Will you be mine? 💖</h2>
+
+  <button class="yes" onclick="sayYes()">YES 😍</button>
+  <button class="no" onclick="sayNo()">Think Again 😜</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function sayYes() {
+  const r = document.getElementById("result");
+  r.style.display = "block";
+  r.innerHTML = "Yaaay Jay said YES!! 💖🥳<br>— Shivi is super happy today!";
+  startHeartsBurst();
+}
+
+function sayNo() {
+  const btn = document.querySelector(".no");
+  btn.style.position = "absolute";
+  btn.style.left = Math.random()*85 + "%";
+  btn.style.top = Math.random()*85 + "%";
+}
+
+/* heart burst */
+function startHeartsBurst() {
+  for (let i=0;i<80;i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["💖","❤️","💘","💗"][Math.floor(Math.random()*4)];
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (18 + Math.random()*30) + "px";
+    heart.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  }
+}
+</script>
+
+</body>
+</html>
